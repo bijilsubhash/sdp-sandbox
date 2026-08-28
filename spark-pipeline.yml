@@ -1,0 +1,9 @@
+name: sales_pipeline
+
+# Transformation source files (Python and/or SQL) that declare the datasets.
+libraries:
+  - glob:
+      include: transformations/**
+
+# Where streaming-table checkpoints live (mounted to ./storage on the host).
+storage: file:///pipeline/storage

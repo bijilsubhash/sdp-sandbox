@@ -1,0 +1,15 @@
+# Spark / pipeline runtime output
+storage/
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+_SUCCESS
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store

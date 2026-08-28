@@ -1,0 +1,37 @@
+# https://taskfile.dev
+# The host directory is mounted at /pipeline so checkpoints, the warehouse,
+# and the metastore land locally.
+version: '3'
+
+tasks:
+  build:
+    desc: Build the image (once)
+    cmds:
+      - docker build -t sdp-sandbox .
+
+  run:
+    desc: Run the pipeline, then print the tables
+    cmds:
+      - docker run --rm -v "$PWD:/pipeline" sdp-sandbox
+
+  shell:
+    desc: Interactive shell inside the container
+    interactive: true
+    cmds:
+      - docker run -it --rm -v "$PWD:/pipeline" sdp-sandbox bash
+
+  pyspark:
+    desc: Interactive PySpark REPL (tables resolve by name)
+    interactive: true
+    cmds:
+      - docker run -it --rm -v "$PWD:/pipeline" sdp-sandbox pyspark
+
+  dry-run:
+    desc: Validate the pipeline graph without executing
+    cmds:
+      - docker run --rm -v "$PWD:/pipeline" sdp-sandbox spark-pipelines dry-run --spec spark-pipeline.yml
+
+  clean:
+    desc: Remove local runtime output (checkpoints, warehouse, metastore)
+    cmds:
+      - rm -rf spark-warehouse storage metastore_db derby.log

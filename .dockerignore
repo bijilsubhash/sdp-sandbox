@@ -1,0 +1,9 @@
+.git
+storage/
+spark-warehouse/
+metastore_db/
+derby.log
+__pycache__/
+.venv/
+.DS_Store
+README.md
