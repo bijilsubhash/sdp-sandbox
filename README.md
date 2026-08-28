@@ -23,7 +23,7 @@ task run       # run the pipeline, then print the resulting tables
 `task run` executes `spark-pipelines run` and then queries the tables. You'll
 see each flow move `QUEUED -> RUNNING -> COMPLETED`, then the row counts.
 
-## Interactive (good for recording)
+## Interactive
 
 ```bash
 task shell     # drop into a shell in the container
