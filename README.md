@@ -106,4 +106,3 @@ After a run, these appear in this folder (all git-ignored):
   server boot through `conf/spark-defaults.conf` (`SPARK_CONF_DIR`). It can't be
   set in the spec's `configuration` block — the Connect runner rejects changing
   static configs like `spark.sql.catalogImplementation` at runtime.
-# sdp-sandbox
